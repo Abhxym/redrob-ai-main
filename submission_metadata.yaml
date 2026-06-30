@@ -1,0 +1,53 @@
+team_name: "redrob-ai"
+
+primary_contact:
+  name: "Full Name"
+  email: "primary@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Full Name"
+    email: "primary@example.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/YOUR_USERNAME/redrob-ai-main"
+
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+
+reproduce_command: "python main.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Windows 11 / Local"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 5
+
+ai_tools_used:
+  - "Amazon Q"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Amazon Q for code review and architecture discussion.
+  Used GitHub Copilot for autocomplete.
+  No candidate data was fed to any LLM.
+
+methodology_summary: |
+  Multi-signal composite ranker with semantic retrieval (FAISS + sentence-transformers).
+  Pipeline: preprocess candidates → build embeddings → semantic retrieval (top-300) →
+  composite scoring (semantic 35%, skills 25%, experience 15%, behavioral 15%,
+  education 10%) × availability multiplier + bonus (GitHub, assessments, verified identity).
+  Skill matching uses JD keyword extraction with proficiency/endorsement/duration weighting.
+  Rule-based reasoning generates one-line explanations. Fully offline at inference time.
+  Runtime: ~10-30 seconds for 5K candidates on CPU (embeddings pre-cached).
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: false
+  reproduction_tested: true

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Project specific
+notebooks/
+[PUB] India_runs_data_and_ai_challenge/
+*.md
+!README_HUGGINGFACE.md
+
+# Large files (will be downloaded on first run)
+*.gz
+candidates.jsonl
+
+# Outputs (generated at runtime)
+outputs/submission.csv
